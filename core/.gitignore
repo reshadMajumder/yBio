@@ -1,0 +1,7 @@
+.env
+env
+migrations/
+__pycache__/
+*.pyc
+!migrations/__init__.py
+db.sqlite3
