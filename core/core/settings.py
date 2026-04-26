@@ -28,6 +28,15 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG') == 'True'
 
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '')
+GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'gemini-2.5-flash')
+GEMINI_FALLBACK_MODELS = [
+    model.strip()
+    for model in os.getenv('GEMINI_FALLBACK_MODELS', 'gemini-3.1-pro-preview,gemini-2.0-flash').split(',')
+    if model.strip()
+]
+GEMINI_TIMEOUT = int(os.getenv('GEMINI_TIMEOUT', '30'))
+
 ALLOWED_HOSTS = ["*"]
 
 

@@ -1,6 +1,17 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import RegisterView, ProfileView, PublicProfileView, BlockViewSet
+from .views import (
+    RegisterView,
+    ProfileView,
+    PublicProfileView,
+    BlockViewSet,
+    AIDesignGenerateView,
+    AIDesignApplyView,
+    AIHTMLDesignGenerateView,
+    AIHTMLDesignListView,
+    AIHTMLDesignApplyView,
+    AIHTMLUseTraditionalView,
+)
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
@@ -21,5 +32,11 @@ urlpatterns = [
     
     # Dashboard (Profile & Blocks CRUD)
     path('dashboard/profile/', ProfileView.as_view(), name='dashboard-profile'),
+    path('dashboard/design/generate/', AIDesignGenerateView.as_view(), name='dashboard-design-generate'),
+    path('dashboard/design/apply/', AIDesignApplyView.as_view(), name='dashboard-design-apply'),
+    path('dashboard/design-html/generate/', AIHTMLDesignGenerateView.as_view(), name='dashboard-design-html-generate'),
+    path('dashboard/design-html/', AIHTMLDesignListView.as_view(), name='dashboard-design-html-list'),
+    path('dashboard/design-html/apply/', AIHTMLDesignApplyView.as_view(), name='dashboard-design-html-apply'),
+    path('dashboard/design-html/use-traditional/', AIHTMLUseTraditionalView.as_view(), name='dashboard-design-html-use-traditional'),
     path('', include(router.urls)),
 ]

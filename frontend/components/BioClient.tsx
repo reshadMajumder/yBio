@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 export default function BioClient({ profile }: { profile: any }) {
   const [copied, setCopied] = useState(false);
-  const { username, title, bio, avatar_url, theme, blocks } = profile;
+  const { username, title, bio, avatar_url, theme, blocks, render_mode, ai_html, ai_css } = profile;
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -34,6 +34,33 @@ export default function BioClient({ profile }: { profile: any }) {
       transition: { type: 'spring', stiffness: 260, damping: 20 }
     }
   };
+
+  if (render_mode === 'ai_html' && ai_html) {
+    const srcDoc = `<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body { font-family: 'Segoe UI', sans-serif; }
+    ${ai_css || ''}
+  </style>
+</head>
+<body>${ai_html}</body>
+</html>`;
+
+    return (
+      <div className="min-h-screen bg-zinc-50">
+        <iframe
+          title={`${username} AI Bio`}
+          sandbox="allow-popups allow-popups-to-escape-sandbox"
+          srcDoc={srcDoc}
+          className="w-full min-h-screen border-0"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={cn(

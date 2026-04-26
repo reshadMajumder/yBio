@@ -4,9 +4,11 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import api from '@/lib/api';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
+import DesignAssistant from '@/components/DesignAssistant';
+import AIHtmlDesignStudio from '@/components/AIHtmlDesignStudio';
 import { 
   GripVertical, Plus, Trash2, ExternalLink, Save, 
-  LogOut, User, Layout, Palette, Settings as SettingsIcon, Image as ImageIcon,
+  LogOut, User, Layout, Palette, Settings as SettingsIcon, Image as ImageIcon, Sparkles,
   Link as LinkIcon, Type, CheckCircle2, ChevronRight, Video, Minus, Share2, 
   ChevronDown, ChevronUp, Sliders
 } from 'lucide-react';
@@ -160,6 +162,7 @@ export default function Dashboard() {
           <NavItem active={activeTab === 'links'} icon={<Layout size={20} />} label="Editor" onClick={() => setActiveTab('links')} />
           <NavItem active={activeTab === 'profile'} icon={<User size={20} />} label="Profile" onClick={() => setActiveTab('profile')} />
           <NavItem active={activeTab === 'appearance'} icon={<Palette size={20} />} label="Global Design" onClick={() => setActiveTab('appearance')} />
+          <NavItem active={activeTab === 'ai'} icon={<Sparkles size={20} />} label="AI Design" onClick={() => setActiveTab('ai')} />
         </nav>
 
         <div className="p-4 border-t border-zinc-100">
@@ -348,6 +351,13 @@ export default function Dashboard() {
                 </div>
              </div>
           )}
+
+           {activeTab === 'ai' && (
+             <div className="space-y-8">
+               <DesignAssistant profile={profile} blocks={blocks} onApplied={fetchData} />
+               <AIHtmlDesignStudio renderMode={profile.render_mode || 'traditional'} onModeChange={fetchData} />
+             </div>
+           )}
         </div>
 
         {/* Real-time Device Preview */}
